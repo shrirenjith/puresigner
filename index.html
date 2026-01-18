@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PureSigner — Signature Pad</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courgette&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <h1 class="brand-title">PureSigner</h1>
+          <p class="hero-copy">
+            Draw your signature, download, and everything stays in the browser!
+          </p>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Signature workspace">
+        <div class="pad-wrap">
+          <div class="pad-header">
+            <div class="pad-title">
+              <span class="pulse"></span>
+              Live signature pad
+            </div>
+            <div class="pad-actions">
+              <div class="pad-meta" id="strokeStatus">Ready to draw</div>
+              <button class="ghost tiny" id="clearBtn" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="pad">
+            <canvas id="signaturePad" aria-label="Signature drawing pad"></canvas>
+            <div class="pad-hint" id="padHint">Use your finger or mouse to draw</div>
+          </div>
+        </div>
+
+        <aside class="controls" aria-label="Signature controls">
+          <div class="control-card">
+            <h2>Pen</h2>
+            <label class="control">
+              <span>Color</span>
+              <input type="color" id="penColor" value="#1b1b1b" />
+            </label>
+            <label class="control">
+              <span>Weight</span>
+              <input type="range" id="penSize" min="1" max="8" value="3" />
+            </label>
+          </div>
+
+          <div class="control-card">
+            <h2>Orientation</h2>
+            <div class="button-row">
+              <button class="ghost" id="rotateLeft">Rotate -90°</button>
+              <button class="ghost" id="rotateRight">Rotate +90°</button>
+            </div>
+            <div class="orientation" id="orientationStatus">0°</div>
+          </div>
+
+          <div class="control-card">
+            <h2>Actions</h2>
+            <button class="primary" id="downloadBtn">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3v11m0 0l4-4m-4 4l-4-4M4 17v3h16v-3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Download PNG
+            </button>
+            <button class="ghost accent" id="shareBtn" type="button">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M16 4h4v4M20 4l-9 9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6 8v10h10"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Share
+            </button>
+          </div>
+
+          <div class="helper">
+            <p>
+              Tip: keep strokes inside the canvas for the cleanest crop. The
+              export is always transparent.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <p>
+          © 2025 Renjith Nair. All rights reserved. Feedback:
+          <a href="https://twitter.com/shrirenjith">@shrirenjith</a> · Made with
+          Codex.
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
